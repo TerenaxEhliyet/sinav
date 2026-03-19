@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehliyet Sınav Rehberi ve Deneme 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #3b82f6; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --text-muted: #94a3b8; --success: #10b981; --error: #ef4444; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        body { background: radial-gradient(circle at top, #1e293b, #0f172a); color: var(--text); min-height: 100vh; padding: 40px 20px; line-height: 1.6; }
+        .main-container { max-width: 900px; margin: 0 auto; }
+
+        /* 1. Bölüm: Üst Düz Yazılar */
+        .plain-text-content { margin-bottom: 50px; }
+        .plain-text-content h1 { font-size: 2.2rem; margin-bottom: 20px; color: var(--text); }
+        .plain-text-content h2 { font-size: 1.4rem; margin: 25px 0 10px; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 15px; }
+        .plain-text-content p { margin-bottom: 15px; color: var(--text-muted); font-size: 1.05rem; }
+        .plain-text-content ul { margin: 15px 0; padding-left: 20px; color: var(--text-muted); }
+        .plain-text-content li { margin-bottom: 8px; }
+
+        /* 2. Bölüm: Panel Tasarımı */
+        .screen { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card { background: var(--card); padding: 35px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        .panel-title { color: var(--primary); font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; text-align: center; }
+        .info-inner-box { background: #111827; padding: 25px; border-radius: 16px; text-align: left; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05); }
+        .info-inner-box p { font-size: 0.95rem; margin-bottom: 15px; line-height: 1.5; color: #d1d5db; }
+
+        .btn { display: block; width: 100%; padding: 18px; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; color: white; background: var(--primary); box-shadow: 0 8px 15px rgba(59, 130, 246, 0.3); }
+        .btn:hover { background: #2563eb; transform: translateY(-2px); }
+
+        /* Sınav ve Soru Kartları */
+        .question-card { background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: left; border: 1px solid rgba(255,255,255,0.08); }
+        .q-text { font-weight: 600; margin-bottom: 15px; display: block; color: var(--text); }
+        .options { display: grid; gap: 10px; }
+        .option { display: flex; align-items: center; padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: rgba(59, 130, 246, 0.15); border-color: var(--primary); }
+        input[type="radio"] { margin-right: 12px; transform: scale(1.2); accent-color: var(--primary); }
+
+        /* Sonuç Analizi */
+        .feedback-box { margin-top: 15px; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; }
+        .correct-ans { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); }
+        .wrong-ans { background: rgba(239, 68, 68, 0.15); color: var(--error); border: 1px solid var(--error); }
+        
+        .error-alert { color: var(--error); font-weight: 800; text-align: center; margin-bottom: 20px; display: none; padding: 10px; border: 1px solid var(--error); border-radius: 10px; }
+        .score-display { font-size: 5rem; font-weight: 900; text-align: center; color: var(--success); margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    
+    <div id="intro-texts" class="plain-text-content">
+        <h1>Ehliyet Almak Neden Önemlidir?</h1>
+        <p>Günümüzde ehliyet sahibi olmak, sadece bir araç kullanma yetkisi değil, aynı zamanda kişisel özgürlük ve iş dünyasında büyük bir avantajdır. Ulaşım kolaylığı sağlamasının yanı sıra, birçok profesyonel alanda temel bir gereklilik olarak karşımıza çıkar.</p>
+        
+        <h2>Ehliyet Almak İçin Yaş Sınırları</h2>
+        <p>2026 yönetmeliklerine göre ehliyet sınıfları için belirlenen minimum yaş sınırları şöyledir:</p>
+        <ul>
+            <li><strong>M, A1 ve B1 Sınıfı:</strong> 16 yaşını doldurmuş olmak.</li>
+            <li><strong>A2, B, BE, C1, C1E, F ve G Sınıfı:</strong> 18 yaşını doldurmuş olmak.</li>
+            <li><strong>A Sınıfı:</strong> 24 yaşını doldurmuş olmak (veya 2 yıllık A2 tecrübesi).</li>
+            <li><strong>C, CE, D1 ve D1E Sınıfı:</strong> 21 yaşını doldurmuş olmak.</li>
+        </ul>
+
+        <h2>Süreç Nasıl İşler?</h2>
+        <p>Süreç; sürücü kursuna kayıt, teorik eğitimler, e-sınav aşaması ve son olarak direksiyon uygulama sınavı şeklinde ilerler. Teorik sınavdan başarılı olan adaylar, randevu sistemiyle direksiyon sınavına girme hakkı kazanırlar.</p>
+    </div>
+
+    <section id="screen-info" class="screen active">
+        <div class="glass-card">
+            <div class="panel-title">Ehliyet Sınav Merkezi</div>
+            <div class="info-inner-box">
+                <p>Ehliyet sınavına hazırlık için en doğru adrestesiniz! E-sınava girecek adaylar için; 12 İlk Yardım, 23 Trafik, 9 Motor ve 6 Trafik Adabı sorusundan oluşan toplam 50 soru bulunmaktadır.</p>
+                <p>Ehliyet sınav süresi 45 dakika olup, 4 yanlış bir doğruyu götürmemektedir. Başarılı olmak için 50 sorudan en az 35’ini doğru cevaplamanız (70 puan) gerekmektedir.</p>
+            </div>
+            <button class="btn" onclick="startExam()">E-SINAVA GİR</button>
+        </div>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+        <div class="glass-card">
+            <h2 style="margin-bottom: 30px;">E-Sınav Uygulaması</h2>
+            <div id="questions-container"></div>
+            <div id="error-alert" class="error-alert">DİKKAT! Sınavı bitirmek için tüm soruları işaretlemelisiniz.</div>
+            <button class="btn" onclick="checkAndFinish()">SINAVI BİTİR VE ANALİZİ GÖR</button>
+        </div>
+    </section>
+
+    <section id="screen-result" class="screen">
+        <div class="glass-card">
+            <h1 style="text-align: center;">Sınav Sonucun</h1>
+            <div id="score-val" class="score-display">0%</div>
+            <p id="result-msg" style="text-align: center; font-size: 1.2rem; margin-bottom: 40px;"></p>
+            
+            <h2 style="margin-bottom: 20px; border-bottom: 2px solid #334155; padding-bottom: 10px;">Hata ve Soru Analizi</h2>
+            <div id="analysis-box"></div>
+            
+            <button class="btn" style="margin-top: 30px;" onclick="location.reload()">TEKRAR DENE</button>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const questions = [
+        { q: "Organların çalışmasını, bilinç, algılama, anlama, hareketlerin birbiri ile uyum ve denge içinde olmasını sağlayan vb. işlevleri kontrol eden sistemi oluşturan yapılardandır?", a: ["Omurilik", "Pankreas", "Böbrekler", "Akciğerler"], c: 0 },
+        { q: "Dört zamanlı motorlarda, zamanların oluşum sırası aşağıdakilerin hangisindeki gibi olur?", a: ["Emme - Ateşleme (İş) - Egzoz - Sıkıştırma", "Egzoz - Emme - Ateşleme (İş) - Sıkıştırma", "Ateşleme (İş) - Emme - Sıkıştırma - Egzoz", "Emme - Sıkıştırma - Ateşleme (İş) - Egzoz"], c: 3 },
+        { q: "Sürücülerin aşağıdakilerden hangisini yapması yasaktır?", a: ["İşaret vermeden şerit değiştirmesi", "Aracın cinsine ve hızına uygun şeritten gitmesi", "Gidişe ayrılan en sol şeridi geçiş amaçlı kullanması", "Şeritteki araçların güvenli geçişlerini beklemesi"], c: 0 },
+        { q: "Geri vites lambalarının rengi aşağıdakilerden hangisidir?", a: ["Mavi", "Yeşil", "Beyaz", "Kırmızı"], c: 2 },
+        { q: "Aşağıdaki araçların hangisinde, yangın söndürme cihazı bulundurmak zorunlu değildir?", a: ["Otobüs", "Kamyon", "Otomobil", "Lastik tekerlekli traktör"], c: 3 },
+        { q: "Araca bağlanan römorkta aşağıdaki ikaz sistemlerinin hangisi çalışır durumda olmalıdır?", a: ["Korna", "Yağ lambası", "Şarj lambası", "Sinyal lambası"], c: 3 },
+        { q: "İlk yardım çantasında aşağıdakilerden hangisinin bulundurulması zorunlu değildir?", a: ["Kâğıt mendilin", "Çengelli iğnenin", "Steril gazlı bezin", "Makasın"], c: 0 },
+        { q: "Geçme işlemi yapan 1 numaralı araç sürücüsü için hangisi söylenebilir? (Geçilen araçtan yeterince uzaklaşmadan sağa geçtiği)", a: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"], c: 2 },
+        { q: "Ayak veya bacakta kanama bölgesine giden kanı azaltmak için basınç uygulanacak bölge?", a: ["Kasık iç kısmı", "Bacak dış kısmı", "Dizin ön üst kısmı", "Karın ön üst kısmı"], c: 0 },
+        { q: "Sürücü belgesinin geri alınma süresi içinde araç kullandığı tespit edilenlere ne uygulanır?", a: ["İdari para cezası", "6 ay hapis", "Süresiz men", "Hiçbir işlem"], c: 0 },
+        { q: "Motor çalışmazken akünün görevi aşağıdakilerden hangisidir?", a: ["Aydınlatma sistemi ve özel alıcıları çalıştırmak", "Diferansiyeli çalıştırmak", "Yağlamayı sağlamak", "Vites kutusunu çalıştırmak"], c: 0 },
+        { q: "Aşağıdakilerin hangisinde 'takograf cihazı' bulundurulması zorunludur?", a: ["Otobüs", "Minibüs", "Taksi", "Dolmuş taksi"], c: 0 },
+        { q: "Kara yollarında araç kullanan bir sürücünün aşağıdakilerden hangisini yapması yasaktır?", a: ["İki şeridi birden kullanması", "En sağdan sürmesi", "Sol şeridi sürekli işgalden kaçınması", "Güvenli geçişi beklemesi"], c: 0 },
+        { q: "Aşağıdaki durumların hangisinde araç trafikten men edilir?", a: ["Kasko sigortası yoksa", "Araç sahibi kullanmıyorsa", "Zorunlu mali sorumluluk sigortası yoksa", "Sürücü belgesi yanında yoksa"], c: 2 },
+        { q: "Motoru çalıştırırken uzun süre ve sıkça marş yapılması neyin ömrünü kısaltır?", a: ["Alternatörün", "Far ampülünün", "Marş motorunun", "Endüksiyon bobininin"], c: 2 },
+        { q: "Burnundan ve kulağından kan ile birlikte sıvı gelmesi hangi yaralanmada görülür?", a: ["Şiddetli baş yaralanması", "Göğüs zedelenmesi", "Dalak yırtılması", "Mide delinmesi"], c: 0 },
+        { q: "Aracı kullanmaya başlamadan önce yapılması gereken hazırlıklardan değildir?", a: ["Klimanın açılması", "Koltuğun ayarlanması", "Aynaların ayarlanması", "Emniyet kemerinin takılması"], c: 0 },
+        { q: "Tehlikeli madde taşıyan araçların boş olarak seyretmesi sırasındaki hızı?", a: ["Tehlikeli madde hızı", "Cins hızı", "Kendi sınıflarındaki araç hızı", "Teknik hız"], c: 2 },
+        { q: "İlk yardım çantasında gazlı bez bulundurmanın amacı nedir?", a: ["Etrafı temizlemek", "Kalp masajı", "Yaraları kapatmak ve sarmak", "Ağrıyı azaltmak"], c: 2 },
+        { q: "Aşağıdakilerden hangisinin bozuk olması ön tekerleklerde düzensiz aşınmaya sebep olur?", a: ["Buji ayarının", "Rot ayarının", "Avans ayarının", "Rölanti ayarının"], c: 1 },
+        { q: "Aşağıdakilerden hangisi yolun her iki yönden taşıt trafiğine kapatılmış olduğunu bildirir?", a: ["Girişi Olmayan Yol", "Taşıt Trafiğine Kapalı Yol", "Taşıt Giremez", "Motosiklet Hariç Kapalı"], c: 1 },
+        { q: "Trafik zorunlulukları nedeniyle aracın durdurulmasına ne ad verilir?", a: ["Duraklama", "Park etme", "Bekleme", "Durma"], c: 3 },
+        { q: "Hava yolu açıklığını sağlamak için yapılan uygulamalardan hangisi hatalıdır?", a: ["Kıyafetleri gevşetmek", "Görmeden ağız içine kör dalış yapmak", "Sırtüstü yatırmak", "Baş-çene pozisyonu"], c: 1 },
+        { q: "Zararlı maddelerin atılması ve iç dengeyi koruyan sistem hangisidir?", a: ["Sinir sistemi", "Hareket sistemi", "Boşaltım sistemi", "Dolaşım sistemi"], c: 2 },
+        { q: "Motorda yağ seviyesi normalin çok altında iken motor çalıştırılırsa ne olur?", a: ["Motor çok soğur", "Yakıtına yağ karışır", "Aşırı ısınarak zarar görür", "Suyuna yağ karışır"], c: 2 },
+        { q: "İçindeki yabancı maddeleri temizleyen yağlama sistemi parçası hangisidir?", a: ["Enjektör", "Hava filtresi", "Yağ filtresi", "Yakıt filtresi"], c: 2 },
+        { q: "Trafik kazalarının önünün kesilmesindeki en büyük etken hangisidir?", a: ["Sanayi gelişimi", "Trafik kültürü ve bilincinin oluşturulması", "Cezaların artırılması", "Bakımlar"], c: 1 },
+        { q: "Alkole bağlı olarak hangileri gelişir? (I-Uyuşturucu etki II-Karar verme bozulması)", a: ["I ve II", "I ve III", "II ve III", "I, II ve III"], c: 0 },
+        { q: "Yeni yönetmeliklere göre: 'D' sınıfı sürücü belgesi olan hangisini kullanabilir?", a: ["Motosiklet", "Çekici", "Otobüs", "İş makinesi"], c: 2 },
+        { q: "Yetişkinlerde temel yaşam desteği ile ilgili hangi uygulama doğrudur?", a: ["3 cm bası", "Solunumla başlamak", "30 kalp masajı, 2 yapay solunum", "Dakikada 30 bası"], c: 2 },
+        { q: "Eklemlerin zorlanmasıyla ortaya çıkan en hafif zedelenmeye ne denir?", a: ["Kırık", "Çıkık", "Burkulma", "Çarpma"], c: 2 },
+        { q: "Burun kanaması olan kazazedeye hangi pozisyonu vermek gerekir?", a: ["Başı geriye iterek yarı oturuş", "Başı hafifçe öne eğerek oturuş", "Yüz üstü yatış", "Sırtüstü yatış"], c: 1 },
+        { q: "Trafik denetiminde sürücünün göstermek zorunda olduğu belge hangisidir?", a: ["Sürücü belgesi", "İmalat belgesi", "Parça garanti belgesi", "Kasko poliçesi"], c: 0 },
+        { q: "Taşıt yolu üzerine çizilen '50' yazısı neyi bildirmektedir?", a: ["Işıklara mesafe", "Asgari hız", "Azami hız sınırı", "Takip mesafesi"], c: 2 },
+        { q: "Soru işareti (?) ile gösterilen motor soğutma sistemi parçası nedir?", a: ["Radyatör", "Vantilatör", "Kompresör", "Hararet müşiri"], c: 0 },
+        { q: "Hücre ve dokuların oksijenlenmesini sağlayan organ hangisidir?", a: ["Mide", "Böbrek", "Akciğer", "Pankreas"], c: 2 },
+        { q: "Şekildeki durumda (Tali yol-Ana yol kavşağı) sürücü ne yapmalıdır?", a: ["Hızlanmalı", "Mutlaka durmalı", "Yavaş ve dikkatli geçmeli", "Yol vermemeli"], c: 2 },
+        { q: "Bakımı yapılmamış araçlarda yakıt sarfiyatı artışı öncelikle neye neden olur?", a: ["Radyasyon", "Hava kirliliği", "Su kirliliği", "Toprak kirliliği"], c: 1 },
+        { q: "Trafik görevlisinin kollarını yana açması işaretinin anlamı nedir?", a: ["Kapanma hali", "Açılma hali", "Hızlandırma", "Yavaşlatma"], c: 1 },
+        { q: "Görseldeki yolda (Azami 70 levhası) hangi araçlar en fazla 70 km ile gidebilir?", a: ["Yalnız 4", "1 ve 2", "2 ve 3", "3 ve 4"], c: 3 },
+        { q: "Holger-Nielsen metodunda sırttan basınç yapılması neyi sağlar?", a: ["Bilinç kaybı", "Kalp çalışması", "Nefes vermesini", "Nefes almasını"], c: 2 },
+        { q: "Aşağıdakilerden hangisi bujinin görevidir?", a: ["Aküyü şarj etmek", "Karışımı ateşlemek", "Yüksek akım üretmek", "Akım göndermek"], c: 1 },
+        { q: "Aşağıdakilerden hangisi sürücüleri yayalara karşı uyaran işarettir?", a: ["Yaya Geçidi", "Okul Geçidi", "Yaya Giremez", "Bisiklet Giremez"], c: 0 },
+        { q: "Hangi durumda araç için yeni 'Tescil Belgesi' düzenlenmesi zorunludur?", a: ["Hurdaya ayrılma", "Teknik değişiklik yaptırılması", "Yaralanmalı kaza", "Muayene gecikmesi"], c: 1 },
+        { q: "Şekle göre hangi numaralı araç sürücüsünün yaptığı geçme kuralına aykırıdır?", a: ["1", "2", "3", "4"], c: 1 },
+        { q: "Sürücüsü dahil oturma yeri on yediyi aşmayan otobüslere ne ad verilir?", a: ["Minibüs", "Tramvay", "Kamyonet", "Arazi taşıtı"], c: 0 },
+        { q: "Aşağıdaki taşıtlardan hangisinin otoyolda sürülmesi yasaktır?", a: ["Lastik Tekerlekli Traktör", "Otobüs", "Kamyon", "Otomobil"], c: 0 },
+        { q: "Aksine bir işaret yoksa otobüslerin otoyoldaki azami hızı kaçtır?", a: ["80", "90", "100", "110"], c: 2 },
+        { q: "İleri yeşil, sola kırmızı ve sağa yeşil oklu ışık yanıyor. Kimler geçebilir?", a: ["Yalnız 2", "1 ve 2", "1 ve 3", "2 ve 3"], c: 3 },
+        { q: "Aşağıdaki ikaz ışıklarından hangisi dörtlü flaşöre aittir?", a: ["Arka sis", "Dörtlü Flaşör (Çift Ok)", "Park lambası", "Uzun farlar"], c: 1 }
+    ];
+
+    function startExam() {
+        document.getElementById('intro-texts').style.display = 'none';
+        document.getElementById('screen-info').classList.remove('active');
+        document.getElementById('screen-quiz').classList.add('active');
+        
+        const container = document.getElementById('questions-container');
+        questions.forEach((item, index) => {
+            container.innerHTML += `
+                <div class="question-card">
+                    <span class="q-text">Soru ${index + 1}: ${item.q}</span>
+                    <div class="options">
+                        ${item.a.map((opt, i) => `<label class="option"><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        window.scrollTo(0,0);
+    }
+
+    function checkAndFinish() {
+        let allAnswered = true;
+        questions.forEach((_, i) => {
+            if (!document.querySelector(`input[name="q${i}"]:checked`)) allAnswered = false;
+        });
+
+        if (!allAnswered) {
+            document.getElementById('error-alert').style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        let score = 0;
+        const analysis = document.getElementById('analysis-box');
+        analysis.innerHTML = '';
+
+        questions.forEach((item, index) => {
+            const sel = document.querySelector(`input[name="q${index}"]:checked`);
+            const selIdx = parseInt(sel.value);
+            const isCorrect = selIdx === item.c;
+            if (isCorrect) score++;
+
+            analysis.innerHTML += `
+                <div class="question-card">
+                    <p><strong>Soru ${index + 1}:</strong> ${item.q}</p>
+                    <p style="margin-top:10px; font-size:0.9rem;">Senin Cevabın: <span style="color:${isCorrect ? 'var(--success)' : 'var(--error)'}">${item.a[selIdx]}</span></p>
+                    <div class="feedback-box ${isCorrect ? 'correct-ans' : 'wrong-ans'}">
+                        ${isCorrect ? '✓ Doğru' : '✗ Yanlış! Doğru Cevap: ' + item.a[item.c]}
+                    </div>
+                </div>
+            `;
+        });
+
+        const percent = (score / questions.length) * 100;
+        document.getElementById('screen-quiz').classList.remove('active');
+        document.getElementById('screen-result').classList.add('active');
+        document.getElementById('score-val').innerText = "%" + percent.toFixed(0);
+        document.getElementById('result-msg').innerText = percent >= 70 ? "TEBRİKLER! Sınavı başarıyla geçtiniz." : "MAALESEF! Sınav barajını geçemediniz.";
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
